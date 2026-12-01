@@ -55,7 +55,7 @@ impl Default for GameState {
 }
 
 fn on_check_player_healthy(
-    trigger: Trigger<BehaveTrigger<CheckPlayerHealthy>>,
+    trigger: On<BehaveTrigger<CheckPlayerHealthy>>,
     mut commands: Commands,
     game_state: Res<GameState>,
 ) {
@@ -67,7 +67,7 @@ fn on_check_player_healthy(
 }
 
 fn on_check_enemy_nearby(
-    trigger: Trigger<BehaveTrigger<CheckEnemyNearby>>,
+    trigger: On<BehaveTrigger<CheckEnemyNearby>>,
     mut commands: Commands,
     game_state: Res<GameState>,
 ) {
@@ -78,7 +78,7 @@ fn on_check_enemy_nearby(
     }
 }
 
-fn on_task_finished(_trigger: Trigger<OnAdd, BehaveFinished>, mut exit: EventWriter<AppExit>) {
+fn on_task_finished(_trigger: On<Add<BehaveFinished>>, mut exit: MessageWriter<AppExit>) {
     exit.write(AppExit::Success);
 }
 
@@ -116,4 +116,3 @@ fn init(mut commands: Commands) {
 
     commands.init_resource::<GameState>();
 }
-

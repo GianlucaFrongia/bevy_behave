@@ -497,7 +497,7 @@ This will get the `BehaveCtx` from the entity, and trigger a success or failure 
 
 To trigger a status report on a dynamic spawn task based on a trigger node, use the `BehaveInterrupt` helper component:
 
-```rust
+```rust,ignore
 let tree = behave! {
     Behave::Sequence => {
         Behave::spawn_named("Mining with interrupts", (

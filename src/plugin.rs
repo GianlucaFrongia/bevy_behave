@@ -473,7 +473,7 @@ impl BehaveTimeout {
 }
 
 fn on_tick_timeout_added(
-    t: On<Add, BehaveTimeout>,
+    t: On<Add<BehaveTimeout>>,
     mut q: Query<&mut BehaveTimeout>,
     time: Res<Time>,
 ) {
@@ -621,7 +621,7 @@ fn tick_interrupt_components(
 
 /// System to handle interrupt trigger responses
 fn handle_interrupt_responses(
-    trigger: Trigger<BehaveStatusReport>,
+    trigger: On<BehaveStatusReport>,
     mut interrupt_state: ResMut<InterruptState>,
     mut commands: Commands,
     q_trees: Query<&BehaveTree>,
